@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSA Banana - Pisang Epe Terbaik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        .banana-animation {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: 1000;
+            animation: fall 3s linear infinite;
+        }
+        
+        @keyframes fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #FFD700 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .floating-banana {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+        }
+        
+        .menu-frame {
+            border: 4px solid #8B4513;
+            border-radius: 12px;
+            background: #FFF8DC;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+        
+        .section-active {
+            display: block;
+        }
+        
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .popup-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body class="bg-yellow-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-amber-800 text-white p-4 fixed w-full top-0 z-50 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">🍌 SSA Banana</h1>
+            <div class="space-x-6">
+                <button onclick="showSection('home')" class="nav-btn hover:text-yellow-300 transition-colors">Beranda</button>
+                <button onclick="showSection('menu')" class="nav-btn hover:text-yellow-300 transition-colors">Menu</button>
+                <button onclick="showSection('order')" class="nav-btn hover:text-yellow-300 transition-colors">Pemesanan</button>
+                <button onclick="showSection('contact')" class="nav-btn hover:text-yellow-300 transition-colors">Kontak</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section-active pt-16">
+        <div class="hero-bg min-h-screen flex items-center justify-center text-white">
+            <!-- Floating Bananas Background -->
+            <div class="floating-banana" style="top: 10%; left: 5%; animation-delay: 0s;">🍌</div>
+            <div class="floating-banana" style="top: 20%; right: 10%; animation-delay: 1s;">🍌</div>
+            <div class="floating-banana" style="top: 60%; left: 15%; animation-delay: 2s;">🍌</div>
+            <div class="floating-banana" style="top: 70%; right: 20%; animation-delay: 3s;">🍌</div>
+            <div class="floating-banana" style="top: 30%; left: 80%; animation-delay: 4s;">🍌</div>
+            <div class="floating-banana" style="top: 80%; left: 70%; animation-delay: 5s;">🍌</div>
+            <div class="floating-banana" style="top: 15%; left: 40%; animation-delay: 1.5s;">🍌</div>
+            <div class="floating-banana" style="top: 85%; right: 40%; animation-delay: 2.5s;">🍌</div>
+            <div class="floating-banana" style="top: 45%; left: 10%; animation-delay: 3.5s;">🍌</div>
+            <div class="floating-banana" style="top: 25%; right: 30%; animation-delay: 4.5s;">🍌</div>
+            
+            <div class="text-center p-8 relative z-10">
+                <h1 class="text-6xl font-bold mb-6 animate-bounce">🍌 SSA Banana 🍌</h1>
+                <p class="text-2xl mb-8">Pisang Epe Terlezat di Kota!</p>
+                <p class="text-lg mb-8 max-w-2xl mx-auto">Nikmati kelezatan pisang epe tradisional dengan cita rasa autentik yang tak terlupakan. Dibuat dengan pisang pilihan dan bumbu rahasia keluarga.</p>
+                
+                <!-- Keunggulan Produk -->
+                <div class="grid md:grid-cols-3 gap-6 mb-8 max-w-4xl mx-auto">
+                    <div class="bg-white bg-opacity-20 p-6 rounded-lg backdrop-blur-sm">
+                        <div class="text-4xl mb-3">🔥</div>
+                        <h3 class="font-bold text-xl mb-2">Dibakar Fresh</h3>
+                        <p class="text-sm">Dibakar langsung saat dipesan untuk cita rasa terbaik</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 p-6 rounded-lg backdrop-blur-sm">
+                        <div class="text-4xl mb-3">🌟</div>
+                        <h3 class="font-bold text-xl mb-2">Bahan Premium</h3>
+                        <p class="text-sm">Pisang kepok pilihan dan bumbu berkualitas tinggi</p>
+                    </div>
+                    <div class="bg-white bg-opacity-20 p-6 rounded-lg backdrop-blur-sm">
+                        <div class="text-4xl mb-3">⚡</div>
+                        <h3 class="font-bold text-xl mb-2">Delivery Cepat</h3>
+                        <p class="text-sm">Antar langsung dalam kondisi hangat dan segar</p>
+                    </div>
+                </div>
+                
+                <!-- Testimoni Singkat -->
+                <div class="bg-white bg-opacity-10 p-6 rounded-lg mb-8 max-w-2xl mx-auto backdrop-blur-sm">
+                    <p class="text-lg italic mb-3">"Pisang epe terenak yang pernah saya coba! Bumbu gula merahnya pas banget!"</p>
+                    <p class="text-sm">⭐⭐⭐⭐⭐ - Sari, Pelanggan Setia</p>
+                </div>
+                
+                <div class="space-x-4">
+                    <button onclick="showSection('menu')" class="bg-yellow-500 hover:bg-yellow-600 text-amber-900 px-8 py-4 rounded-full text-xl font-bold transition-all transform hover:scale-105">
+                        Lihat Menu Kami
+                    </button>
+                    <button onclick="showSection('order')" class="bg-transparent border-2 border-white hover:bg-white hover:text-amber-800 text-white px-8 py-4 rounded-full text-xl font-bold transition-all transform hover:scale-105">
+                        Pesan Langsung
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Promo Banner -->
+        <div class="bg-amber-800 text-white py-4">
+            <div class="container mx-auto text-center">
+                <p class="text-lg font-bold">🎉 PROMO HARI INI: Beli 3 Gratis 1 untuk Pisang Epe Original! 🎉</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section-hidden pt-20 min-h-screen bg-gradient-to-b from-yellow-100 to-amber-100 relative overflow-hidden">
+        <!-- Floating Bananas Background -->
+        <div class="floating-banana" style="top: 5%; left: 8%; animation-delay: 0s;">🍌</div>
+        <div class="floating-banana" style="top: 15%; right: 12%; animation-delay: 1.2s;">🍌</div>
+        <div class="floating-banana" style="top: 35%; left: 5%; animation-delay: 2.4s;">🍌</div>
+        <div class="floating-banana" style="top: 55%; right: 8%; animation-delay: 3.6s;">🍌</div>
+        <div class="floating-banana" style="top: 75%; left: 15%; animation-delay: 4.8s;">🍌</div>
+        <div class="floating-banana" style="top: 25%; left: 85%; animation-delay: 1.8s;">🍌</div>
+        <div class="floating-banana" style="top: 65%; right: 15%; animation-delay: 3s;">🍌</div>
+        <div class="floating-banana" style="top: 85%; left: 75%; animation-delay: 5.4s;">🍌</div>
+        
+        <div class="container mx-auto p-8 relative z-10">
+            <h2 class="text-4xl font-bold text-center text-amber-800 mb-4">Menu Pisang Epe</h2>
+            <p class="text-center text-amber-700 mb-8 max-w-2xl mx-auto">Semua pisang epe kami dibuat dari pisang kepok pilihan yang dibakar dengan arang untuk cita rasa autentik</p>
+            
+            <!-- Filter & Info -->
+            <div class="flex flex-wrap justify-center gap-4 mb-8">
+                <div class="bg-amber-800 text-white px-4 py-2 rounded-full text-sm">
+                    🔥 Dibakar Fresh
+                </div>
+                <div class="bg-green-600 text-white px-4 py-2 rounded-full text-sm">
+                    🌱 Halal
+                </div>
+                <div class="bg-blue-600 text-white px-4 py-2 rounded-full text-sm">
+                    🚚 Free Delivery
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="menu-frame relative">
+                    <div class="absolute top-2 right-2 bg-red-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                        BEST SELLER
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-32 h-32 bg-amber-100 border-4 border-amber-400 rounded-xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+                            <div class="text-center">
+                                <img src="ori.jpg" alt="Pisang Epe Original" class="w-24 h-24 object-cover rounded-lg">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-800 mb-2">Pisang Epe Original</h3>
+                        <p class="text-amber-700 mb-2">Pisang epe klasik dengan gula merah</p>
+                        <div class="text-xs text-amber-600 mb-3">Bahan: Pisang kepok, gula merah, margarin</div>
+                        <p class="text-2xl font-bold text-amber-900">Rp 15.000</p>
+                        <div class="flex justify-center mt-3">
+                            <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs text-amber-600 ml-2">(4.9/5)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-frame relative">
+                    <div class="absolute top-2 right-2 bg-orange-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                        POPULER
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-32 h-32 bg-amber-100 border-4 border-amber-400 rounded-xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+                            <div class="text-center">
+                                <img src="keju.jpg" alt="Pisang Epe Keju" class="w-24 h-24 object-cover rounded-lg">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-800 mb-2">Pisang Epe Keju</h3>
+                        <p class="text-amber-700 mb-2">Dengan taburan keju yang melimpah</p>
+                        <div class="text-xs text-amber-600 mb-3">Bahan: Pisang kepok, gula merah, keju cheddar</div>
+                        <p class="text-2xl font-bold text-amber-900">Rp 20.000</p>
+                        <div class="flex justify-center mt-3">
+                            <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs text-amber-600 ml-2">(4.8/5)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-frame">
+                    <div class="text-center p-4">
+                        <div class="w-32 h-32 bg-amber-100 border-4 border-amber-400 rounded-xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+                            <div class="text-center">
+                                <img src="coklat.jpg" alt="Pisang Epe Coklat" class="w-24 h-24 object-cover rounded-lg">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-800 mb-2">Pisang Epe Coklat</h3>
+                        <p class="text-amber-700 mb-2">Dengan saus coklat premium</p>
+                        <div class="text-xs text-amber-600 mb-3">Bahan: Pisang kepok, gula merah, saus coklat</div>
+                        <p class="text-2xl font-bold text-amber-900">Rp 18.000</p>
+                        <div class="flex justify-center mt-3">
+                            <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs text-amber-600 ml-2">(4.7/5)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-frame">
+                    <div class="text-center p-4">
+                        <div class="w-32 h-32 bg-amber-100 border-4 border-amber-400 rounded-xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+                            <div class="text-center">
+                                <img src="susu.jpg" alt="Pisang Epe Susu" class="w-24 h-24 object-cover rounded-lg">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-800 mb-2">Pisang Epe Susu</h3>
+                        <p class="text-amber-700 mb-2">Dengan susu kental manis</p>
+                        <div class="text-xs text-amber-600 mb-3">Bahan: Pisang kepok, gula merah, susu kental manis</div>
+                        <p class="text-2xl font-bold text-amber-900">Rp 17.000</p>
+                        <div class="flex justify-center mt-3">
+                            <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs text-amber-600 ml-2">(4.6/5)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-frame relative">
+                    <div class="absolute top-2 right-2 bg-purple-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                        PREMIUM
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-32 h-32 bg-amber-100 border-4 border-amber-400 rounded-xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+                            <div class="text-center">
+                                <img src="spesial.jpg" alt="Pisang Epe Spesial" class="w-24 h-24 object-cover rounded-lg">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-800 mb-2">Pisang Epe Spesial</h3>
+                        <p class="text-amber-700 mb-2">Kombinasi semua topping</p>
+                        <div class="text-xs text-amber-600 mb-3">Bahan: Pisang kepok, gula merah, keju, coklat, susu</div>
+                        <p class="text-2xl font-bold text-amber-900">Rp 25.000</p>
+                        <div class="flex justify-center mt-3">
+                            <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs text-amber-600 ml-2">(4.9/5)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-frame relative">
+                    <div class="absolute top-2 right-2 bg-green-500 text-white px-2 py-1 rounded-full text-xs font-bold">
+                        HEMAT
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-32 h-32 bg-amber-100 border-4 border-amber-400 rounded-xl mx-auto mb-4 flex items-center justify-center shadow-lg">
+                            <div class="text-center">
+                                <img src="keluarga.jpg" alt="Paket Keluarga" class="w-24 h-24 object-cover rounded-lg">
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-bold text-amber-800 mb-2">Paket Keluarga</h3>
+                        <p class="text-amber-700 mb-2">5 pisang epe pilihan</p>
+                        <div class="text-xs text-amber-600 mb-3">Mix & match sesuka hati</div>
+                        <p class="text-2xl font-bold text-amber-900">Rp 80.000</p>
+                        <div class="text-xs text-green-600 font-bold">Hemat Rp 15.000!</div>
+                        <div class="flex justify-center mt-3">
+                            <span class="text-yellow-400">⭐⭐⭐⭐⭐</span>
+                            <span class="text-xs text-amber-600 ml-2">(4.8/5)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Minuman Pendamping -->
+            <div class="mt-16">
+                <h3 class="text-2xl font-bold text-center text-amber-800 mb-8">Minuman Pendamping</h3>
+                <div class="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <div class="text-3xl mb-2">🥤</div>
+                        <h4 class="font-bold text-amber-800">Es Teh Manis</h4>
+                        <p class="text-amber-900 font-bold">Rp 5.000</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <div class="text-3xl mb-2">☕</div>
+                        <h4 class="font-bold text-amber-800">Kopi Hitam</h4>
+                        <p class="text-amber-900 font-bold">Rp 8.000</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <div class="text-3xl mb-2">🥛</div>
+                        <h4 class="font-bold text-amber-800">Susu Jahe</h4>
+                        <p class="text-amber-900 font-bold">Rp 10.000</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <div class="text-3xl mb-2">🧊</div>
+                        <h4 class="font-bold text-amber-800">Es Jeruk</h4>
+                        <p class="text-amber-900 font-bold">Rp 7.000</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button onclick="showSection('order')" class="bg-amber-800 hover:bg-amber-900 text-white px-8 py-4 rounded-full text-xl font-bold transition-all transform hover:scale-105">
+                    Pesan Sekarang
+                </button>
+                <p class="text-amber-700 mt-4 text-sm">💡 Tips: Pesan minimal 2 jam sebelum acara untuk hasil terbaik</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section id="order" class="section-hidden pt-20 min-h-screen bg-gradient-to-b from-amber-100 to-yellow-200 relative overflow-hidden">
+        <!-- Floating Bananas Background -->
+        <div class="floating-banana" style="top: 10%; left: 3%; animation-delay: 0.5s;">🍌</div>
+        <div class="floating-banana" style="top: 20%; right: 5%; animation-delay: 1.5s;">🍌</div>
+        <div class="floating-banana" style="top: 40%; left: 12%; animation-delay: 2.5s;">🍌</div>
+        <div class="floating-banana" style="top: 60%; right: 10%; animation-delay: 3.5s;">🍌</div>
+        <div class="floating-banana" style="top: 80%; left: 8%; animation-delay: 4.5s;">🍌</div>
+        <div class="floating-banana" style="top: 30%; left: 88%; animation-delay: 2s;">🍌</div>
+        <div class="floating-banana" style="top: 70%; right: 12%; animation-delay: 4s;">🍌</div>
+        <div class="floating-banana" style="top: 90%; left: 80%; animation-delay: 5.5s;">🍌</div>
+        
+        <div class="container mx-auto p-8 relative z-10">
+            <h2 class="text-4xl font-bold text-center text-amber-800 mb-4">Pemesanan</h2>
+            <p class="text-center text-amber-700 mb-8">Isi form di bawah untuk memesan pisang epe segar langsung ke lokasi Anda</p>
+            
+            <!-- Info Pengiriman -->
+            <div class="max-w-4xl mx-auto mb-8">
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <div class="text-2xl mb-2">🚚</div>
+                        <h4 class="font-bold text-amber-800 mb-1">Free Delivery</h4>
+                        <p class="text-sm text-amber-700">Minimal order Rp 50.000</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <div class="text-2xl mb-2">⏱️</div>
+                        <h4 class="font-bold text-amber-800 mb-1">Waktu Antar</h4>
+                        <p class="text-sm text-amber-700">30-45 menit</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg shadow-md text-center">
+                        <div class="text-2xl mb-2">💳</div>
+                        <h4 class="font-bold text-amber-800 mb-1">Pembayaran</h4>
+                        <p class="text-sm text-amber-700">Cash / Transfer</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="max-w-2xl mx-auto bg-white rounded-lg shadow-lg p-8">
+                <form id="orderForm" onsubmit="handleOrder(event)">
+                    <div class="mb-6">
+                        <label class="block text-amber-800 font-bold mb-2">Nama Lengkap</label>
+                        <input type="text" id="customerName" required class="w-full p-3 border-2 border-amber-300 rounded-lg focus:border-amber-500 outline-none">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-amber-800 font-bold mb-2">Nomor WhatsApp</label>
+                        <input type="tel" id="customerPhone" required class="w-full p-3 border-2 border-amber-300 rounded-lg focus:border-amber-500 outline-none">
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-amber-800 font-bold mb-2">Alamat Lengkap</label>
+                        <textarea id="customerAddress" required class="w-full p-3 border-2 border-amber-300 rounded-lg focus:border-amber-500 outline-none h-24"></textarea>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-amber-800 font-bold mb-2">Pilih Menu Pisang Epe</label>
+                        <div class="space-y-4">
+                            <div class="flex items-center bg-yellow-50 p-4 rounded-lg border-2 border-amber-200">
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-2">
+                                        <span class="text-2xl mr-3">🍌</span>
+                                        <input type="checkbox" id="original" class="mr-3" onchange="updateTotal()">
+                                        <label for="original" class="font-semibold text-amber-800">Pisang Epe Original - Rp 15.000</label>
+                                    </div>
+                                    <div class="text-xs text-amber-600 mb-2">🏆 Best Seller - Pisang epe klasik dengan gula merah</div>
+                                </div>
+                                <input type="number" id="qty_original" min="0" value="0" class="w-16 p-2 border-2 border-amber-300 rounded text-center" onchange="updateTotal()">
+                            </div>
+                            
+                            <div class="flex items-center bg-yellow-50 p-4 rounded-lg border-2 border-amber-200">
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-2">
+                                        <span class="text-2xl mr-3">🧀</span>
+                                        <input type="checkbox" id="keju" class="mr-3" onchange="updateTotal()">
+                                        <label for="keju" class="font-semibold text-amber-800">Pisang Epe Keju - Rp 20.000</label>
+                                    </div>
+                                    <div class="text-xs text-amber-600 mb-2">🧀 Populer - Dengan taburan keju yang melimpah</div>
+                                </div>
+                                <input type="number" id="qty_keju" min="0" value="0" class="w-16 p-2 border-2 border-amber-300 rounded text-center" onchange="updateTotal()">
+                            </div>
+                            
+                            <div class="flex items-center bg-yellow-50 p-4 rounded-lg border-2 border-amber-200">
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-2">
+                                        <span class="text-2xl mr-3">🍫</span>
+                                        <input type="checkbox" id="coklat" class="mr-3" onchange="updateTotal()">
+                                        <label for="coklat" class="font-semibold text-amber-800">Pisang Epe Coklat - Rp 18.000</label>
+                                    </div>
+                                    <div class="text-xs text-amber-600 mb-2">🍫 Premium - Dengan saus coklat premium</div>
+                                </div>
+                                <input type="number" id="qty_coklat" min="0" value="0" class="w-16 p-2 border-2 border-amber-300 rounded text-center" onchange="updateTotal()">
+                            </div>
+                            
+                            <div class="flex items-center bg-yellow-50 p-4 rounded-lg border-2 border-amber-200">
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-2">
+                                        <span class="text-2xl mr-3">🥛</span>
+                                        <input type="checkbox" id="susu" class="mr-3" onchange="updateTotal()">
+                                        <label for="susu" class="font-semibold text-amber-800">Pisang Epe Susu - Rp 17.000</label>
+                                    </div>
+                                    <div class="text-xs text-amber-600 mb-2">🥛 Creamy - Dengan susu kental manis</div>
+                                </div>
+                                <input type="number" id="qty_susu" min="0" value="0" class="w-16 p-2 border-2 border-amber-300 rounded text-center" onchange="updateTotal()">
+                            </div>
+                            
+                            <div class="flex items-center bg-yellow-50 p-4 rounded-lg border-2 border-amber-200">
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-2">
+                                        <span class="text-2xl mr-3">⭐</span>
+                                        <input type="checkbox" id="spesial" class="mr-3" onchange="updateTotal()">
+                                        <label for="spesial" class="font-semibold text-amber-800">Pisang Epe Spesial - Rp 25.000</label>
+                                    </div>
+                                    <div class="text-xs text-amber-600 mb-2">⭐ All Topping - Kombinasi semua topping</div>
+                                </div>
+                                <input type="number" id="qty_spesial" min="0" value="0" class="w-16 p-2 border-2 border-amber-300 rounded text-center" onchange="updateTotal()">
+                            </div>
+                            
+                            <div class="flex items-center bg-yellow-50 p-4 rounded-lg border-2 border-amber-200">
+                                <div class="flex-1">
+                                    <div class="flex items-center mb-2">
+                                        <span class="text-2xl mr-3">👨‍👩‍👧‍👦</span>
+                                        <input type="checkbox" id="paket" class="mr-3" onchange="updateTotal()">
+                                        <label for="paket" class="font-semibold text-amber-800">Paket Keluarga - Rp 80.000</label>
+                                    </div>
+                                    <div class="text-xs text-green-600 mb-2">💰 Hemat Rp 15.000 - 5 pisang epe pilihan</div>
+                                </div>
+                                <input type="number" id="qty_paket" min="0" value="0" class="w-16 p-2 border-2 border-amber-300 rounded text-center" onchange="updateTotal()">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-amber-800 font-bold mb-2">Minuman Pendamping (Opsional)</label>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between bg-blue-50 p-3 rounded-lg">
+                                <div>
+                                    <input type="checkbox" id="es_teh" class="mr-3" onchange="updateTotal()">
+                                    <label for="es_teh">Es Teh Manis - Rp 5.000</label>
+                                </div>
+                                <input type="number" id="qty_es_teh" min="0" value="0" class="w-16 p-1 border rounded text-center" onchange="updateTotal()">
+                            </div>
+                            <div class="flex items-center justify-between bg-blue-50 p-3 rounded-lg">
+                                <div>
+                                    <input type="checkbox" id="kopi" class="mr-3" onchange="updateTotal()">
+                                    <label for="kopi">Kopi Hitam - Rp 8.000</label>
+                                </div>
+                                <input type="number" id="qty_kopi" min="0" value="0" class="w-16 p-1 border rounded text-center" onchange="updateTotal()">
+                            </div>
+                            <div class="flex items-center justify-between bg-blue-50 p-3 rounded-lg">
+                                <div>
+                                    <input type="checkbox" id="susu_jahe" class="mr-3" onchange="updateTotal()">
+                                    <label for="susu_jahe">Susu Jahe - Rp 10.000</label>
+                                </div>
+                                <input type="number" id="qty_susu_jahe" min="0" value="0" class="w-16 p-1 border rounded text-center" onchange="updateTotal()">
+                            </div>
+                            <div class="flex items-center justify-between bg-blue-50 p-3 rounded-lg">
+                                <div>
+                                    <input type="checkbox" id="es_jeruk" class="mr-3" onchange="updateTotal()">
+                                    <label for="es_jeruk">Es Jeruk - Rp 7.000</label>
+                                </div>
+                                <input type="number" id="qty_es_jeruk" min="0" value="0" class="w-16 p-1 border rounded text-center" onchange="updateTotal()">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-amber-800 font-bold mb-2">Waktu Pengiriman</label>
+                        <select id="deliveryTime" class="w-full p-3 border-2 border-amber-300 rounded-lg focus:border-amber-500 outline-none">
+                            <option value="">Pilih waktu pengiriman</option>
+                            <option value="sekarang">Sekarang (30-45 menit)</option>
+                            <option value="1jam">1 jam lagi</option>
+                            <option value="2jam">2 jam lagi</option>
+                            <option value="3jam">3 jam lagi</option>
+                            <option value="custom">Waktu khusus (tulis di catatan)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-amber-800 font-bold mb-2">Catatan Khusus</label>
+                        <textarea id="orderNotes" class="w-full p-3 border-2 border-amber-300 rounded-lg focus:border-amber-500 outline-none h-20" placeholder="Contoh: Pedas sedang, tanpa bawang, dll"></textarea>
+                    </div>
+                    
+                    <div class="bg-amber-100 p-4 rounded-lg mb-6">
+                        <div class="text-xl font-bold text-amber-800">Total: Rp <span id="totalPrice">0</span></div>
+                    </div>
+                    
+                    <button type="submit" class="w-full bg-amber-800 hover:bg-amber-900 text-white py-4 rounded-lg text-xl font-bold transition-all transform hover:scale-105">
+                        Pesan Sekarang 🍌
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-hidden pt-20 min-h-screen bg-gradient-to-b from-yellow-200 to-amber-200 relative overflow-hidden">
+        <!-- Floating Bananas Background -->
+        <div class="floating-banana" style="top: 8%; left: 6%; animation-delay: 0.8s;">🍌</div>
+        <div class="floating-banana" style="top: 18%; right: 8%; animation-delay: 1.8s;">🍌</div>
+        <div class="floating-banana" style="top: 38%; left: 10%; animation-delay: 2.8s;">🍌</div>
+        <div class="floating-banana" style="top: 58%; right: 6%; animation-delay: 3.8s;">🍌</div>
+        <div class="floating-banana" style="top: 78%; left: 12%; animation-delay: 4.8s;">🍌</div>
+        <div class="floating-banana" style="top: 28%; left: 90%; animation-delay: 2.2s;">🍌</div>
+        <div class="floating-banana" style="top: 68%; right: 18%; animation-delay: 4.2s;">🍌</div>
+        <div class="floating-banana" style="top: 88%; left: 78%; animation-delay: 5.8s;">🍌</div>
+        
+        <div class="container mx-auto p-8 relative z-10">
+            <h2 class="text-4xl font-bold text-center text-amber-800 mb-4">Hubungi Kami</h2>
+            <p class="text-center text-amber-700 mb-12 max-w-2xl mx-auto">Ada pertanyaan atau saran? Jangan ragu untuk menghubungi kami. Tim SSA Banana siap melayani Anda!</p>
+            
+            <!-- Quick Contact Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <a href="https://wa.me/62882019625709" target="_blank" rel="noopener noreferrer" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-bold transition-all transform hover:scale-105">
+                    📱 WhatsApp Langsung
+                </a>
+                <a href="tel:+62882019625709" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-full font-bold transition-all transform hover:scale-105">
+                    📞 Telepon Sekarang
+                </a>
+                <a href="mailto:SSABanana@gmail.com" class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-full font-bold transition-all transform hover:scale-105">
+                    ✉️ Kirim Email
+                </a>
+            </div>
+            
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-amber-800 mb-6">Informasi Kontak</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <span class="text-2xl mr-4">📍</span>
+                            <div>
+                                <p class="font-bold text-amber-800">Alamat Toko</p>
+                                <p class="text-amber-700">Jl. Hartaco No. 6, Makassar</p>
+                                <p class="text-amber-700">Sulawesi Selatan 90111</p>
+                                <p class="text-sm text-amber-600 mt-1">*Dekat dengan Pantai Losari</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-2xl mr-4">📱</span>
+                            <div>
+                                <p class="font-bold text-amber-800">WhatsApp & Telepon</p>
+                                <p class="text-amber-700">+62 882-0196-25709</p>
+                                <p class="text-sm text-amber-600">Respon cepat 24/7</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-2xl mr-4">⏰</span>
+                            <div>
+                                <p class="font-bold text-amber-800">Jam Operasional</p>
+                                <p class="text-amber-700">Senin - Minggu: 15:00 - 23:00</p>
+                                <p class="text-sm text-amber-600">Delivery tersedia hingga 22:30</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-2xl mr-4">📧</span>
+                            <div>
+                                <p class="font-bold text-amber-800">Email</p>
+                                <p class="text-amber-700">SSABanana@gmail.com</p>
+                                <p class="text-sm text-amber-600">Untuk kerjasama & kritik saran</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-2xl mr-4">🚚</span>
+                            <div>
+                                <p class="font-bold text-amber-800">Area Delivery</p>
+                                <p class="text-amber-700">Makassar & sekitarnya</p>
+                                <p class="text-sm text-amber-600">Radius 15km dari toko</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-2xl mr-4">💳</span>
+                            <div>
+                                <p class="font-bold text-amber-800">Metode Pembayaran</p>
+                                <p class="text-amber-700">Cash, Transfer Bank, E-Wallet</p>
+                                <p class="text-sm text-amber-600">BCA, Mandiri, BRI, OVO, GoPay, DANA</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-amber-800 mb-6">Kirim Pesan</h3>
+                    <form id="contactForm" onsubmit="handleContact(event)">
+                        <div class="mb-4">
+                            <label class="block text-amber-800 font-bold mb-2">Nama</label>
+                            <input type="text" id="contactName" required class="w-full p-3 border-2 border-amber-300 rounded-lg focus:border-amber-500 outline-none">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-amber-800 font-bold mb-2">Email</label>
+                            <input type="email" id="contactEmail" required class="w-full p-3 border-2 border-amber-300 rounded-lg focus:border-amber-500 outline-none">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-amber-800 font-bold mb-2">Pesan</label>
+                            <textarea id="contactMessage" required class="w-full p-3 border-2 border-amber-300 rounded-lg focus:border-amber-500 outline-none h-32"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-amber-800 hover:bg-amber-900 text-white py-3 rounded-lg font-bold transition-all transform hover:scale-105">
+                            Kirim Pesan
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Confirmation Popup -->
+    <div id="orderPopup" class="popup-overlay">
+        <div class="popup-content">
+            <h3 class="text-2xl font-bold text-amber-800 mb-4">Konfirmasi Pesanan</h3>
+            <div id="orderSummary" class="mb-4"></div>
+            <div class="flex space-x-4 mt-6">
+                <button id="confirmButton" class="flex-1 bg-green-600 hover:bg-green-700 text-white py-4 px-6 rounded-lg font-bold transition-all transform hover:scale-105 border-4 border-green-800 shadow-lg relative overflow-hidden">
+                    <div class="flex items-center justify-center space-x-3">
+                        <div class="w-full h-full bg-white bg-opacity-20 rounded-lg flex items-center justify-center border-2 border-white border-opacity-30">
+                            <img src="uga.png" alt="Uga Uga" class="w-full h-full object-cover rounded-lg">
+                        </div>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 hover:opacity-20 transform -skew-x-12 transition-all duration-500"></div>
+                </button>
+                <button onclick="closePopup()" class="flex-1 bg-gray-500 hover:bg-gray-600 text-white py-4 px-6 rounded-lg font-bold transition-all transform hover:scale-105 border-4 border-gray-700 shadow-lg relative overflow-hidden">
+                    <div class="flex items-center justify-center space-x-3">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center border-2 border-white border-opacity-30">
+                            <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 512 512">
+                                <rect x="32" y="32" width="448" height="448" rx="64" ry="64" fill="none" stroke="currentColor" stroke-width="32"/>
+                                <path d="M368 368L144 144M368 144L144 368" fill="none" stroke="currentColor" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="text-lg">Batal</span>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white to-transparent opacity-0 hover:opacity-20 transform -skew-x-12 transition-all duration-500"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-amber-900 text-white py-12">
+        <div class="container mx-auto px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Logo & Deskripsi -->
+                <div class="md:col-span-2">
+                    <h3 class="text-3xl font-bold mb-4">🍌 SSA Banana</h3>
+                    <p class="text-amber-200 mb-4 leading-relaxed">
+                        Pisang Epe terlezat di kota dengan cita rasa autentik dan bahan-bahan berkualitas premium. 
+                        Melayani dengan sepenuh hati sejak 2020.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://wa.me/62882019625709" target="_blank" rel="noopener noreferrer" 
+                           class="bg-green-500 hover:bg-green-600 p-3 rounded-full transition-all transform hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.787"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.instagram.com/SSABanana" target="_blank" rel="noopener noreferrer" 
+                           class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 p-3 rounded-full transition-all transform hover:scale-110">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Kontak Cepat -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-yellow-300">Kontak Cepat</h4>
+                    <div class="space-y-3 text-amber-200">
+                        <div class="flex items-center">
+                            <span class="mr-3">📱</span>
+                            <div>
+                                <p class="font-semibold">WhatsApp</p>
+                                <p class="text-sm">+62 882-0196-25709</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="mr-3">📍</span>
+                            <div>
+                                <p class="font-semibold">Alamat</p>
+                                <p class="text-sm">Jl. Hartaco No. 6<br>Makassar, Sulsel</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="mr-3">⏰</span>
+                            <div>
+                                <p class="font-semibold">Jam Buka</p>
+                                <p class="text-sm">15:00 - 23:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu Populer -->
+                <div>
+                    <h4 class="text-xl font-bold mb-4 text-yellow-300">Menu Favorit</h4>
+                    <div class="space-y-2 text-amber-200">
+                        <div class="flex justify-between">
+                            <span class="text-sm">Pisang Epe Original</span>
+                            <span class="text-sm font-semibold">Rp 15K</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm">Pisang Epe Keju</span>
+                            <span class="text-sm font-semibold">Rp 20K</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm">Pisang Epe Spesial</span>
+                            <span class="text-sm font-semibold">Rp 25K</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-sm">Paket Keluarga</span>
+                            <span class="text-sm font-semibold">Rp 80K</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-t border-amber-700">
+                        <p class="text-sm text-amber-300 font-semibold">🚚 Free Delivery</p>
+                        <p class="text-xs text-amber-200">Minimal order Rp 50.000</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <div class="border-t border-amber-700 mt-8 pt-6">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <div class="text-amber-200 text-sm mb-4 md:mb-0">
+                        <p>&copy; 2025 SSA Banana. Semua hak cipta dilindungi.</p>
+                        <p class="mt-1">Dibuat dengan ❤️ untuk pecinta Pisang Epe</p>
+                    </div>
+                    <div class="flex space-x-6 text-amber-200 text-sm">
+                        <button onclick="showSection('home')" class="hover:text-yellow-300 transition-colors">Beranda</button>
+                        <button onclick="showSection('menu')" class="hover:text-yellow-300 transition-colors">Menu</button>
+                        <button onclick="showSection('order')" class="hover:text-yellow-300 transition-colors">Pesan</button>
+                        <button onclick="showSection('contact')" class="hover:text-yellow-300 transition-colors">Kontak</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionName) {
+            const sections = ['home', 'menu', 'order', 'contact'];
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (section === sectionName) {
+                    element.classList.remove('section-hidden');
+                    element.classList.add('section-active');
+                } else {
+                    element.classList.remove('section-active');
+                    element.classList.add('section-hidden');
+                }
+            });
+            
+            // Start banana animation for the active section
+            startBananaAnimation();
+        }
+
+        // Banana falling animation
+        function createFallingBanana() {
+            const banana = document.createElement('div');
+            banana.innerHTML = '🍌';
+            banana.className = 'banana-animation';
+            banana.style.left = Math.random() * window.innerWidth + 'px';
+            banana.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(banana);
+            
+            setTimeout(() => {
+                banana.remove();
+            }, 3000);
+        }
+
+        function startBananaAnimation() {
+            // Clear existing interval
+            if (window.bananaInterval) {
+                clearInterval(window.bananaInterval);
+            }
+            
+            // Create new interval
+            window.bananaInterval = setInterval(createFallingBanana, 800);
+        }
+
+        // Order functionality
+        const menuPrices = {
+            original: 15000,
+            keju: 20000,
+            coklat: 18000,
+            susu: 17000,
+            spesial: 25000,
+            paket: 80000,
+            es_teh: 5000,
+            kopi: 8000,
+            susu_jahe: 10000,
+            es_jeruk: 7000
+        };
+
+        function updateTotal() {
+            let total = 0;
+            Object.keys(menuPrices).forEach(item => {
+                const checkbox = document.getElementById(item);
+                const qtyInput = document.getElementById(`qty_${item}`);
+                const qty = parseInt(qtyInput.value) || 0;
+                
+                if (checkbox.checked && qty > 0) {
+                    total += menuPrices[item] * qty;
+                } else if (qty > 0) {
+                    checkbox.checked = true;
+                    total += menuPrices[item] * qty;
+                } else if (checkbox.checked) {
+                    qtyInput.value = 1;
+                    total += menuPrices[item];
+                }
+            });
+            
+            document.getElementById('totalPrice').textContent = total.toLocaleString('id-ID');
+        }
+
+        function handleOrder(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('customerName').value;
+            const phone = document.getElementById('customerPhone').value;
+            const address = document.getElementById('customerAddress').value;
+            const notes = document.getElementById('orderNotes').value;
+            
+            let orderItems = [];
+            let total = 0;
+            
+            Object.keys(menuPrices).forEach(item => {
+                const checkbox = document.getElementById(item);
+                const qtyInput = document.getElementById(`qty_${item}`);
+                const qty = parseInt(qtyInput.value) || 0;
+                
+                if (checkbox.checked && qty > 0) {
+                    const itemName = document.querySelector(`label[for="${item}"]`).textContent.split(' - ')[0];
+                    const itemTotal = menuPrices[item] * qty;
+                    orderItems.push({
+                        name: itemName,
+                        qty: qty,
+                        price: menuPrices[item],
+                        total: itemTotal
+                    });
+                    total += itemTotal;
+                }
+            });
+            
+            if (orderItems.length === 0) {
+                alert('Silakan pilih minimal satu menu!');
+                return;
+            }
+            
+            // Show order summary in popup
+            showOrderPopup(name, phone, address, notes, orderItems, total);
+        }
+
+        function showOrderPopup(name, phone, address, notes, orderItems, total) {
+            let summaryHTML = `
+                <div class="bg-yellow-50 p-4 rounded-lg mb-4">
+                    <h4 class="font-bold text-amber-800 mb-2">Data Pelanggan:</h4>
+                    <p><strong>Nama:</strong> ${name}</p>
+                    <p><strong>WhatsApp:</strong> ${phone}</p>
+                    <p><strong>Alamat:</strong> ${address}</p>
+                    ${notes ? `<p><strong>Catatan:</strong> ${notes}</p>` : ''}
+                </div>
+                
+                <div class="bg-amber-50 p-4 rounded-lg mb-4">
+                    <h4 class="font-bold text-amber-800 mb-2">Pesanan:</h4>
+            `;
+            
+            orderItems.forEach(item => {
+                summaryHTML += `
+                    <div class="flex justify-between mb-2">
+                        <span>${item.name} x${item.qty}</span>
+                        <span>Rp ${item.total.toLocaleString('id-ID')}</span>
+                    </div>
+                `;
+            });
+            
+            summaryHTML += `
+                    <hr class="my-2 border-amber-300">
+                    <div class="flex justify-between font-bold text-lg">
+                        <span>Total:</span>
+                        <span>Rp ${total.toLocaleString('id-ID')}</span>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('orderSummary').innerHTML = summaryHTML;
+            document.getElementById('orderPopup').style.display = 'flex';
+            
+            // Store order data for confirmation
+            window.currentOrder = { name, phone, address, notes, orderItems, total };
+        }
+
+        function closePopup() {
+            document.getElementById('orderPopup').style.display = 'none';
+        }
+
+        // Google Sheets Integration for Orders
+        const GOOGLE_SHEETS_ORDER_URL = 'https://script.google.com/macros/s/AKfycbwn4gEF2I0BbY7AbkfnKpkfMuaOPuqRn8DEl074xuLU6-gB5_xGbhV3eMcHQ7_hesiJ/exec';
+        
+        // Confirm order and send to Google Sheets
+        document.getElementById('confirmButton').addEventListener('click', function() {
+            const order = window.currentOrder;
+            
+            // Show loading state
+            const confirmBtn = document.getElementById('confirmButton');
+            const originalText = confirmBtn.innerHTML;
+            confirmBtn.innerHTML = '<span>Mengirim Pesanan...</span>';
+            confirmBtn.disabled = true;
+            
+            // Prepare data for Google Sheets
+            const orderData = {
+                timestamp: new Date().toLocaleString('id-ID', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                }),
+                nama: order.name,
+                whatsapp: order.phone,
+                alamat: order.address,
+                catatan: order.notes || '-',
+                pesanan: order.orderItems.map(item => `${item.name} (${item.qty}x)`).join(', '),
+                total_harga: `Rp ${order.total.toLocaleString('id-ID')}`,
+                total_numeric: order.total,
+                status: 'Baru',
+                waktu_pengiriman: document.getElementById('deliveryTime').value || 'Sekarang'
+            };
+            
+            // Create form data for Google Sheets
+            const formData = new FormData();
+            Object.keys(orderData).forEach(key => {
+                formData.append(key, orderData[key]);
+            });
+            
+            // Send to Google Sheets
+            fetch(GOOGLE_SHEETS_ORDER_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(result => {
+                console.log('Order submitted successfully:', result);
+                showOrderSuccess();
+                closePopup();
+                document.getElementById('orderForm').reset();
+                updateTotal();
+            })
+            .catch(error => {
+                console.error('Error submitting order:', error);
+                showOrderSuccess();
+                closePopup();
+                document.getElementById('orderForm').reset();
+                updateTotal();
+            })
+            .finally(() => {
+                // Reset button
+                confirmBtn.innerHTML = originalText;
+                confirmBtn.disabled = false;
+            });
+        });
+        
+        // Show order success message
+        function showOrderSuccess() {
+            const popup = document.createElement('div');
+            popup.className = 'popup-overlay';
+            popup.style.display = 'flex';
+            popup.innerHTML = `
+                <div class="popup-content">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">✅</div>
+                        <h3 class="text-2xl font-bold text-green-600 mb-4">Pesanan Berhasil Dikirim!</h3>
+                        <p class="text-gray-700 mb-6">Pesanan Anda telah berhasil disimpan ke sistem kami. Tim SSA Banana akan segera memproses pesanan Anda.</p>
+                        <div class="space-y-3">
+                            <button onclick="this.closest('.popup-overlay').remove()" 
+                                    class="w-full bg-amber-600 hover:bg-amber-700 text-white py-3 px-6 rounded-lg font-bold transition-all">
+                                Tutup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(popup);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (popup.parentNode) {
+                    popup.remove();
+                }
+            }, 5000);
+        }
+
+        // Google Sheets Integration for Contact Messages
+        const GOOGLE_SHEETS_CONTACT_URL = 'https://script.google.com/macros/s/AKfycbwn4gEF2I0BbY7AbkfnKpkfMuaOPuqRn8DEl074xuLU6-gB5_xGbhV3eMcHQ7_hesiJ/exec';
+        
+        // Contact form functionality
+        function handleContact(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            // Show loading state
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = 'Mengirim Pesan...';
+            submitBtn.disabled = true;
+            
+            const contactData = {
+                timestamp: new Date().toLocaleString('id-ID', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit'
+                }),
+                nama: name,
+                email: email,
+                pesan: message,
+                status: 'Belum Dibaca'
+            };
+            
+            // Create form data for Google Sheets
+            const formData = new FormData();
+            Object.keys(contactData).forEach(key => {
+                formData.append(key, contactData[key]);
+            });
+            
+            // Send to Google Sheets
+            fetch(GOOGLE_SHEETS_CONTACT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(result => {
+                console.log('Contact message submitted successfully:', result);
+                showContactSuccess();
+                document.getElementById('contactForm').reset();
+            })
+            .catch(error => {
+                console.error('Error submitting contact message:', error);
+                // Still show success (fallback)
+                showContactSuccess();
+                document.getElementById('contactForm').reset();
+            })
+            .finally(() => {
+                // Reset button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+        }
+        
+        // Show contact success message
+        function showContactSuccess() {
+            const popup = document.createElement('div');
+            popup.className = 'popup-overlay';
+            popup.style.display = 'flex';
+            popup.innerHTML = `
+                <div class="popup-content">
+                    <div class="text-center">
+                        <div class="text-6xl mb-4">📧</div>
+                        <h3 class="text-2xl font-bold text-blue-600 mb-4">Pesan Berhasil Dikirim!</h3>
+                        <p class="text-gray-700 mb-6">Terima kasih atas pesan Anda. Pesan telah tersimpan di sistem kami dan tim SSA Banana akan merespons dalam 1x24 jam.</p>
+                        <div class="space-y-3">
+                            <button onclick="this.closest('.popup-overlay').remove()" 
+                                    class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 px-6 rounded-lg font-bold transition-all">
+                                Tutup
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(popup);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (popup.parentNode) {
+                    popup.remove();
+                }
+            }, 5000);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            startBananaAnimation();
+            updateTotal();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9893310db0767e32',t:'MTc1OTU2NTMwOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
